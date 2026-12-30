@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Prüf es selbst</title>
+<meta name="description" content="Schätze zuerst, wie stark sich deine Region erwärmt hat, und sieh danach die Messwerte. Dazu verbreitete Einwände, mit Quellen und Grenzen." />
+<meta property="og:title" content="Glaub uns nichts. Prüf es selbst." />
+<meta property="og:description" content="Schätze zuerst, wie stark sich deine Region erwärmt hat, und sieh danach die Messwerte. Dazu verbreitete Einwände, mit Quellen und Grenzen." />
+<link rel="canonical" href="https://juergenrockmann.github.io/pruef-es-selbst/klima/" />
+<meta property="og:url" content="https://juergenrockmann.github.io/pruef-es-selbst/klima/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:image" content="https://juergenrockmann.github.io/pruef-es-selbst/klima/assets/vorschau-EcwrFtbJ.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="claude:search" content="Interaktive deutschsprachige Klimaseite. Einstieg mit Sonnenaufgang über der Erde aus dem All, weißer Text auf dunklem Grund. Besucher schätzen den Temperaturverlauf ihrer Region, vergleichen mit Messwerten, vergleichen Eistage ihrer Kindheit mit heute, schätzen den Rückgang der Gletscher in Bayern, verfolgen CO₂ vom Auspuff in die Atmosphäre, decken Spuren zur Ursache auf, streichen Quellen, denen sie misstrauen, und ordnen Naturkatastrophen ein und prüfen achtzehn verbreitete Einwände an animierten Diagrammen. Heller Hintergrund, Rot und Dunkelblau, große Kurven." />
+<link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-BPDa9RXA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Hqt8Wkc0.css">
+</head>
+<body>
+<header class="band top clear dark">
+  <a class="home" href="#start">Prüf es selbst</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="menu-list"><span class="hidden-text">Menü, aktueller Abschnitt: </span><span id="menu-now">Inhalt</span></button>
+  <nav id="menu-list" aria-label="Abschnitte"><a href="#guess">Schätzen</a><a href="#scrolly">Streifen</a><a href="#kindheit">Kindheit</a><a href="#gletscher">Gletscher</a><a href="#weg">Weg des CO₂</a><a href="#spuren">Spuren</a><a href="#katastrophen">Katastrophen</a><a href="#vertrauen">Quellen streichen</a><a href="#einwaende">Einwände</a><a href="#streit">Streitthemen</a><a href="#quellen">Quellen</a></nav>
+</header>
+
+<main>
+<section class="band start" id="start" aria-labelledby="h-start">
+  <div class="sky" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 9/10)" type="image/avif" srcset="./assets/start-hoch-DReFPqo4.avif" />
+      <source media="(max-aspect-ratio: 9/10)" type="image/webp" srcset="./assets/start-hoch-lc2b0Fbs.webp" />
+      <source media="(max-aspect-ratio: 9/10)" srcset="./assets/start-hoch-Rfrs-ZdO.jpg" />
+      <source type="image/avif" srcset="./assets/start-breit-Dxpn9HIz.avif" />
+      <source type="image/webp" srcset="./assets/start-breit-DDpwrD78.webp" />
+      <img src="./assets/start-breit-Cgy_Ti-p.jpg" alt="" fetchpriority="high" />
+    </picture>
+    <canvas id="sunrise"></canvas>
+  </div>
+  <div class="dawn" aria-hidden="true"></div>
+  <div class="start-text">
+    <h1 id="h-start"><span>Glaub uns nichts.</span> <span>Prüf es selbst.</span></h1>
+    <p>Vielleicht zweifelst du am Klimawandel. Dann ist diese Seite für dich. Du schätzt zuerst selbst und siehst danach die Messwerte. Bei den Zahlen steht, woher sie kommen und wo ihre Grenzen liegen.</p>
+    <div class="start-links"><a class="go" href="#guess">Selbst schätzen</a><a href="#einwaende">Direkt zu den Einwänden</a></div>
+  </div>
+</section>
+
+<section class="band guess" id="guess" aria-labelledby="h-guess">
+  <div class="lead">
+    <h2 id="h-guess">Wie stark hat sich deine Region erwärmt?</h2>
+    <p>Bis 1960 siehst du die Messwerte. Zeichne ein, wie es danach weiterging. Erst dann kommt die Auflösung.</p>
+    <label for="region">Region</label>
+    <select id="region"></select>
+  </div>
+  <div class="plate">
+    <p class="ask-for left" id="guess-ask"><b>Zieh den Punkt: Wie ging es nach 1960 weiter?</b> <span>Oder zeichne direkt ins graue Feld.</span></p>
+    <div class="hold"><svg id="guess-plot" class="chart" role="img" aria-label="Temperaturverlauf der gewählten Region seit 1880. Der Verlauf ab 1961 wird nach der Schätzung aufgedeckt."></svg></div>
+    <p id="guess-note" class="note"></p>
+  </div>
+  <div class="solve">
+    <div class="row">
+      <button id="reveal">Ohne Schätzen zeigen</button>
+      <button id="redo" hidden>Neu schätzen</button>
+    </div>
+    <p id="verdict" role="status"></p>
+  </div>
+</section>
+
+<section id="scrolly" class="scrolly" aria-label="146 Jahre globale Temperatur">
+  <div class="stage">
+    <svg id="stripes" role="img" aria-label="Globale Jahresmittel 1880 bis 2025: erst als Farbstreifen, dann als Balken, dann als Mittel je Jahrzehnt."></svg>
+    <div class="caps">
+      <div data-cap="0"><h2>146 Jahre, 146 Streifen</h2><p>Jeder Streifen ist ein Jahr weltweit. Blau war kühler als das Mittel von 1951 bis 1980, Rot wärmer.</p><p class="src">Daten: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a></p></div>
+      <div data-cap="1"><h2>Jedes Jahr schwankt</h2><p>Als Balken siehst du die Ausreißer. Wer ein einzelnes Jahr herausgreift, kann fast alles behaupten.</p><p class="src">Daten: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a></p></div>
+      <div data-cap="2"><h2>Jahrzehnte schwanken weniger</h2><p>Seit den 1970er-Jahren war jedes Jahrzehnt wärmer als das davor. Das letzte läuft noch, es enthält 2020 bis 2025.</p><p class="src">Daten: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a>, eigene Mittelung</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band child" id="kindheit" aria-labelledby="h-child"></section>
+
+<section class="band glacier" id="gletscher" aria-labelledby="h-glacier"></section>
+
+<section class="film" id="weg" aria-labelledby="h-path">
+  <div class="film-stage">
+    <div class="film-view">
+      <img id="poster" src="./assets/bild-0-kDQ6_UzM.jpg" alt="" fetchpriority="high" decoding="sync" />
+      <canvas id="air" role="img" aria-label="Computergenerierte Szene: Abgasfahne am Auto, Erde aus dem All, CO₂-Moleküle, Atmosphäre im Gegenlicht"></canvas>
+      <div id="layers" aria-hidden="true"></div>
+      <p id="film-status" role="status"></p>
+    </div>
+    <div class="film-card">
+      <h2 id="h-path">Was aus dem Auspuff wird</h2>
+      <div class="steps" role="group" aria-label="Schritt wählen">
+        <button data-step="0">Verbrennen</button><button data-step="1">Verteilen</button><button data-step="2">Wärme aufnehmen</button><button data-step="3">Nachmessen</button>
+      </div>
+      <div id="step-text" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band traces" id="spuren" aria-labelledby="h-traces"></section>
+
+<section class="band disaster" id="katastrophen" aria-labelledby="h-disaster"></section>
+
+<section class="band trust" id="vertrauen" aria-labelledby="h-trust"></section>
+
+<section class="band index" id="einwaende" aria-labelledby="h-index">
+  <h2 id="h-index">Welcher Einwand überzeugt dich am meisten?</h2>
+  <div id="search-box" hidden><label for="search">Einwände durchsuchen</label><input id="search" type="search" autocomplete="off"><p id="found" role="status"></p></div>
+  <div id="claims"><!-- einwaende:anfang --><div class="group"><h3>Wird es überhaupt wärmer?</h3>
+<details class="claim" name="einwand" id="messstationen">
+<summary><h4>„Die Messstationen stehen in Städten und sind verfälscht.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Städte sind wärmer als ihr Umland, und Messreihen werden korrigiert. Beides ist dokumentiert.<sup class="ref">⁠<a href="#messstationen-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Dann schau nur auf das offene Meer. Dort gibt es keine Stadt, gemessen wird mit Schiffen und Bojen. Auch dort sind es +0,9 °C seit 1880–1909. Über Land sind es +1,9 °C.<sup class="ref">⁠<a href="#messstationen-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Ein Ozean, der sich nicht erwärmt, während nur die Landstationen steigen.</p>
+<h5>Grenzen</h5><p>Auch Meeresdaten werden korrigiert, weil sich die Messmethoden geändert haben.<sup class="ref">⁠<a href="#messstationen-q1" aria-label="Quelle 1">1</a></sup> Dass sich Land stärker erwärmt als das Meer, stellt auch der Weltklimarat fest. Es folgt aus der Physik.<sup class="ref">⁠<a href="#messstationen-q3" aria-label="Quelle 3">3</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="messstationen-q1" tabindex="-1"><a href="https://www.carbonbrief.org/explainer-how-data-adjustments-affect-global-temperature-records" target="_blank" rel="noreferrer">Carbon Brief, Korrekturen der Messreihen, 2017</a></li><li id="messstationen-q2" tabindex="-1"><a href="https://data.giss.nasa.gov/gistemp/data_v4.html" target="_blank" rel="noreferrer">NASA GISTEMP v4</a> mit ERSSTv5, eigene Mittelung der Rasterfelder zwischen 60° Süd und 60° Nord</li><li id="messstationen-q3" tabindex="-1"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter04.pdf" target="_blank" rel="noreferrer">Weltklimarat, 6. Sachstandsbericht, Kapitel 4</a>, Abschnitt 4.5.1</li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:var(--cold)"></i>Nur Ozean</span><span><i style="background:var(--warm)"></i>Nur Land</span></div>
+<svg class="chart" role="img" aria-label="Erwärmung über Ozean und Land seit 1880, Mittel über 5 Jahre"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="pause">
+<summary><h4>„Es gab doch eine Pause bei der Erwärmung.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Kurze Zeiträume ohne Erwärmung gibt es immer wieder. Du findest hier selbst welche.</p>
+<h5>Was die Daten zeigen</h5><p>Wähle Startjahr und Länge. Je länger das Fenster, desto schwerer wird es, seit 1970 noch eine Abkühlung zu finden.</p>
+<h5>Was das widerlegen würde</h5><p>Ein Zeitraum von 30 Jahren ohne Erwärmung, der heute endet.</p>
+<h5>Grenzen</h5><p>Der Trend ist eine Ausgleichsgerade durch die Jahreswerte. Vor 1970 gibt es auch längere Phasen ohne Erwärmung.<sup class="ref">⁠<a href="#pause-q1" aria-label="Quelle 1">1</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="pause-q1" tabindex="-1"><a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a>, eigene Trendrechnung im Browser</li></ol>
+</div>
+<div class="viz">
+<p class="result" id="win-result" aria-live="polite"></p>
+<div class="row"><button data-win="pause">Längste „Pause“ zeigen</button><button data-win="long">30 Jahre bis heute</button></div>
+<svg class="chart" role="img" aria-label="Globale Jahresmittel mit Trendlinie für einen frei wählbaren Zeitraum"></svg>
+<div class="controls"><div><label for="win-start">Startjahr</label><input id="win-start" type="range" min="1880" max="2021" value="1998"></div>
+<div><label for="win-length">Länge in Jahren</label><input id="win-length" type="range" min="5" max="60" value="15"></div></div><p class="note" id="win-share"></p>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="mittelalter">
+<summary><h4>„Im Mittelalter war es doch genauso warm.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Teilweise ja. Zwischen 800 und 1200 gab es in einigen Regionen warme Jahrhunderte. Vielleicht half das den Wikingern, weiter nach Norden zu kommen.<sup class="ref">⁠<a href="#mittelalter-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Die Regionen waren aber nicht gleichzeitig warm. Damals hatten nur etwa 40 % der Erde ihre wärmste Phase zur selben Zeit.<sup class="ref">⁠<a href="#mittelalter-q2" aria-label="Quelle 2">2</a></sup> Für mehr als 98 % der Erde liegt die wärmste Phase der letzten 2.000 Jahre im 20. Jahrhundert.<sup class="ref">⁠<a href="#mittelalter-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine Zeit vor der Industrie, in der es fast überall gleichzeitig so warm war wie heute.</p>
+<h5>Grenzen</h5><p>Aus dem Mittelalter gibt es keine Thermometerwerte. Die Studie nutzt Baumringe, Eis, Korallen und Sedimente. Sie betrachtet Abschnitte von 51 Jahren und reicht nur bis zum Jahr 2000.<sup class="ref">⁠<a href="#mittelalter-q1" aria-label="Quelle 1">1</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="mittelalter-q1" tabindex="-1"><a href="https://link.springer.com/10.1038/s41586-019-1401-2" target="_blank" rel="noreferrer">Neukom und andere, Nature, 2019</a></li><li id="mittelalter-q2" tabindex="-1"><a href="https://www.carbonbrief.org/global-extent-of-climate-change-is-unparalleled-in-past-2000-years/" target="_blank" rel="noreferrer">Carbon Brief, 2019</a></li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="Anteil der Erde mit der wärmsten Phase zur selben Zeit: im Mittelalter etwa 40 Prozent, im 20. Jahrhundert mehr als 98 Prozent"></svg>
+<p class="note">Schema: Jeder Punkt steht für einen gleich großen Teil der Erde. Die Anteile stimmen, die Lage der Punkte ist frei gewählt.</p>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="antarktis">
+<summary><h4>„Das Eis in der Antarktis wächst doch.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Zeitweise stimmt das. Von 2021 bis 2023 gewann das Inlandeis rund 115 Milliarden Tonnen pro Jahr,<sup class="ref">⁠<a href="#antarktis-q1" aria-label="Quelle 1">1</a></sup> vor allem durch viel Schnee.<sup class="ref">⁠<a href="#antarktis-q2" aria-label="Quelle 2">2</a></sup> Auch das Meereis nahm eine Zeit lang zu und war 2014 am größten.<sup class="ref">⁠<a href="#antarktis-q3" aria-label="Quelle 3">3</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Über die ganze Messreihe seit 2002 verliert die Antarktis im Mittel rund 133 Milliarden Tonnen Eis pro Jahr.<sup class="ref">⁠<a href="#antarktis-q1" aria-label="Quelle 1">1</a></sup> Und das Meereis war 2023 so klein wie in keinem anderen Jahr seit 1979.<sup class="ref">⁠<a href="#antarktis-q3" aria-label="Quelle 3">3</a></sup> Verschiebe das Fenster und sieh, wie viel die Auswahl ausmacht.</p>
+<h5>Was das widerlegen würde</h5><p>Eine Messreihe über Jahrzehnte, in der die Antarktis insgesamt Eis gewinnt.</p>
+<h5>Grenzen</h5><p>Die Satelliten messen die Masse erst seit 2002. Schnee schwankt stark von Jahr zu Jahr. Zwischen Mitte 2017 und Mitte 2018 fehlen Werte, weil der Nachfolger noch nicht im All war.<sup class="ref">⁠<a href="#antarktis-q4" aria-label="Quelle 4">4</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="antarktis-q1" tabindex="-1"><a href="https://doi.org/10.5880/COST-G.GRAVIS_02_L3_ICE" target="_blank" rel="noreferrer">Sasgen und andere, GravIS, GFZ und AWI, 2026</a> (CC BY 4.0), eigene Trendrechnung</li><li id="antarktis-q2" tabindex="-1"><a href="https://www.livescience.com/planet-earth/antarctica/nasa-satellites-show-antarctica-has-gained-ice-despite-rising-global-temperatures-how-is-that-possible" target="_blank" rel="noreferrer">Live Science, 2025</a></li><li id="antarktis-q3" tabindex="-1"><a href="https://nsidc.org/data/g02135" target="_blank" rel="noreferrer">NSIDC Sea Ice Index</a>, eigene Jahresmittel</li><li id="antarktis-q4" tabindex="-1"><a href="https://svs.gsfc.nasa.gov/31158/" target="_blank" rel="noreferrer">NASA</a>. Zum Vergleich: NASA nennt 135 Milliarden Tonnen Verlust pro Jahr</li></ol>
+</div>
+<div class="viz">
+<p class="result" id="ice-result" aria-live="polite"></p><div class="row"><button data-ice="gain">2021 bis 2023</button><button data-ice="all">Ganze Messreihe</button></div>
+<svg class="chart" role="img" aria-label="Eismasse der Antarktis seit 2002 mit verschiebbarem Zeitfenster"></svg>
+<div class="controls"><div><label for="ice-start">Startjahr</label><input id="ice-start" type="range" min="2002" max="2024" value="2002"></div><div><label for="ice-length">Länge in Jahren</label><input id="ice-length" type="range" min="3" max="25" value="25"></div></div><p class="note" id="ice-share"></p>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="bodensee">
+<summary><h4>„Der Bodensee fror schon vor der Industrie kaum noch zu.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Ja. Nach einer Liste des Forschers Kurt Brunner fror er im 15. und 16. Jahrhundert je siebenmal ganz zu, im 17. und 19. je zweimal, im 18. und 20. je einmal.<sup class="ref">⁠<a href="#bodensee-q1" aria-label="Quelle 1">1</a></sup> Der Rückgang begann also lange vor dem starken CO₂-Anstieg.</p>
+<h5>Was die Daten zeigen</h5><p>Das zeigt natürliche Schwankungen in einer Region: besonders kalte Winter in der Kleinen Eiszeit.<sup class="ref">⁠<a href="#bodensee-q1" aria-label="Quelle 1">1</a></sup> Eine volle Eisdecke braucht einen Ausnahmewinter. Der See sagt nur Ja oder Nein, er ist kein Thermometer. Das Thermometer zeigt: 1962/63 war in Baden-Württemberg der kälteste Winter seit 1881/82. Die letzten zehn Winter waren im Mittel 2,8 °C wärmer als die ersten dreißig der Reihe.<sup class="ref">⁠<a href="#bodensee-q3" aria-label="Quelle 3">3</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Mehrere volle Eisdecken in den kommenden Jahrzehnten, obwohl das CO₂ weiter steigt.</p>
+<h5>Grenzen</h5><p>Zehn der zwanzig Jahre seit 1400 gelten in der Liste als nicht belegt. Zählt man nur die belegten, sind es im 15. Jahrhundert drei und im 16. eins.<sup class="ref">⁠<a href="#bodensee-q1" aria-label="Quelle 1">1</a></sup> Dass der See seit 1963 nicht mehr ganz zufror,<sup class="ref">⁠<a href="#bodensee-q2" aria-label="Quelle 2">2</a></sup> beweist für sich allein nicht, dass der Mensch die Ursache ist.</p>
+<ol class="src" aria-label="Quellen"><li id="bodensee-q1" tabindex="-1"><a href="https://regionalia.blb-karlsruhe.de/files/19901/BLB_Brunner_Seegfroernen_Bodensee.pdf" target="_blank" rel="noreferrer">Kurt Brunner, Die Seegfrörnen des Bodensees, Tabelle 1</a> (PDF, Badische Landesbibliothek)</li><li id="bodensee-q2" tabindex="-1"><a href="https://hls-dhs-dss.ch/de/articles/008655" target="_blank" rel="noreferrer">Historisches Lexikon der Schweiz, Bodensee</a></li><li id="bodensee-q3" tabindex="-1"><a href="https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/seasonal/air_temperature_mean/" target="_blank" rel="noreferrer">Deutscher Wetterdienst, Wintermittel</a> (CC BY 4.0), eigene Mittelung</li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:var(--cold)"></i>Ganz zugefroren, belegt</span><span><i style="background:#a9c0d6"></i>Nicht belegt</span><span><i style="background:var(--warm)"></i>Wintermittel über 10 Jahre</span></div>
+<svg class="chart" role="img" aria-label="Oben: Jahre mit ganz zugefrorenem Bodensee seit 1400. Unten: Wintermittel in Baden-Württemberg seit 1881/82"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="regen">
+<summary><h4>„Wenn es wärmer wird, warum regnet es dann so viel?“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>2023 und 2024 waren in Deutschland wirklich nass: 958 und 902 mm. Das Mittel 1961–1990 liegt bei 789 mm.<sup class="ref">⁠<a href="#regen-q1" aria-label="Quelle 1">1</a></sup> Wärme und Regen widersprechen sich nicht.</p>
+<h5>Was die Daten zeigen</h5><p>Wärmere Luft kann mehr Wasserdampf halten, rund 7 % je Grad.<sup class="ref">⁠<a href="#regen-q2" aria-label="Quelle 2">2</a></sup> Ein einzelner Regen kann darum stärker ausfallen.</p><p>Im ganzen Jahr regnet es bei uns trotzdem kaum mehr: 787 mm im Mittel 1996–2025. 2018 (586 mm) und 2025 (642 mm) waren sehr trocken. Zugenommen hat der Winter, von 150 auf 190 mm. Der Sommer blieb etwa gleich: 247 und 240 mm.<sup class="ref">⁠<a href="#regen-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Wärmere Luft, die auf Dauer weniger Wasserdampf enthält.</p>
+<h5>Grenzen</h5><p>Ein oder zwei nasse Jahre beweisen weder das eine noch das andere. Tage mit mindestens 20 mm sind im Flächenmittel kaum häufiger: 4,8 im Jahr 1951–1980, 5,0 im Jahr 1996–2025.<sup class="ref">⁠<a href="#regen-q1" aria-label="Quelle 1">1</a></sup> Kurze Gewitter erfassen Tageswerte aber schlecht.</p>
+<ol class="src" aria-label="Quellen"><li id="regen-q1" tabindex="-1"><a href="https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/" target="_blank" rel="noreferrer">Deutscher Wetterdienst, Gebietsmittel</a> (CC BY 4.0), eigene Mittelung</li><li id="regen-q2" tabindex="-1"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter11.pdf" target="_blank" rel="noreferrer">Weltklimarat, 6. Sachstandsbericht, Kapitel 11</a>, Abschnitt 11.4 und Box 11.1</li></ol>
+</div>
+<div class="viz">
+<svg class="chart tall" role="img" aria-label="Niederschlag in Deutschland seit 1881: ganzes Jahr, Winter und Sommer, mit Mittel über 10 Jahre"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+<div class="vapor"><label for="warmer">Wie viel wärmer ist die Luft?</label><input id="warmer" type="range" min="0" max="3" step="0.5" value="1"><div class="parcel"><i></i></div><p id="vapor" role="status"></p></div>
+</div>
+</div>
+</details></div><div class="group"><h3>Sind wir es?</h3>
+<details class="claim" name="einwand" id="schon-immer">
+<summary><h4>„Das Klima hat sich schon immer verändert.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Ja. Am Ende der letzten Eiszeit wurde es weltweit um 3 bis 8 °C wärmer, ganz ohne Autos.<sup class="ref">⁠<a href="#schon-immer-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Der Unterschied ist das Tempo. Damals brauchte 1 °C im Mittel 1.250 bis 3.300 Jahre.<sup class="ref">⁠<a href="#schon-immer-q1" aria-label="Quelle 1">1</a></sup> Beim Trend seit 1970 sind es rund 50 Jahre.<sup class="ref">⁠<a href="#schon-immer-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine globale Rekonstruktion, die in den letzten 2.000 Jahren einen ähnlich schnellen Anstieg über 50 Jahre zeigt.</p>
+<h5>Grenzen</h5><p>Das Eiszeitmittel glättet schnellere Phasen. In Grönland gab es Sprünge innerhalb weniger Jahrzehnte.<sup class="ref">⁠<a href="#schon-immer-q1" aria-label="Quelle 1">1</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="schon-immer-q1" tabindex="-1"><a href="https://www.ipcc.ch/site/assets/uploads/2018/02/WG1AR5_Chapter05_FINAL.pdf" target="_blank" rel="noreferrer">Weltklimarat, 5. Sachstandsbericht, Kapitel 5</a>, Abschnitte 5.3.2.2 und 5.7. Dort stehen 0,3 bis 0,8 °C je 1.000 Jahre, die Dauer je Grad haben wir umgerechnet</li><li id="schon-immer-q2" tabindex="-1"><a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a>, eigene Trendrechnung</li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="Dauer für 1 °C globale Erwärmung: heute und am Ende der letzten Eiszeit"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="gletscher-1850">
+<summary><h4>„Die Gletscher schrumpfen seit 1850, da gab es kaum Abgase.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Der Beginn stimmt. Um 1850 endete in den Alpen die Kleine Eiszeit, eine kühle Zeit.<sup class="ref">⁠<a href="#gletscher-1850-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Eine Studie von 2014 rechnet dem Menschen für 1851 bis 2010 nur rund 25 % des weltweiten Verlusts zu, für 1991 bis 2010 aber 69 %.<sup class="ref">⁠<a href="#gletscher-1850-q2" aria-label="Quelle 2">2</a></sup> Eine Studie von 2021 kommt für die ganze Zeit auf praktisch den gesamten Verlust.<sup class="ref">⁠<a href="#gletscher-1850-q3" aria-label="Quelle 3">3</a></sup> Für die frühe Zeit ist der Anteil also umstritten. Für die letzten Jahrzehnte sehen beide vor allem den Menschen.</p>
+<h5>Was das widerlegen würde</h5><p>Gletscher, die weltweit in Summe wieder wachsen, obwohl das CO₂ weiter steigt.</p>
+<h5>Grenzen</h5><p>Die Studien widersprechen sich für die frühe Zeit, und die Spannen sind groß: ±35 Punkte für 1851 bis 2010, ±24 für 1991 bis 2010.<sup class="ref">⁠<a href="#gletscher-1850-q2" aria-label="Quelle 2">2</a></sup> Der Anteil kann sogar über 100 % liegen. Das hieße: Ohne uns wären die Gletscher gewachsen.<sup class="ref">⁠<a href="#gletscher-1850-q3" aria-label="Quelle 3">3</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="gletscher-1850-q1" tabindex="-1"><a href="https://badw.de/fileadmin/user_upload/Files/BADW/Neuigkeiten/2021/04-21/Bayerischer_Gletscherbericht_2021_bf_low-DS_n.pdf" target="_blank" rel="noreferrer">Bayerische Akademie der Wissenschaften, Bayerischer Gletscherbericht 2021</a></li><li id="gletscher-1850-q2" tabindex="-1"><a href="https://www.uibk.ac.at/archive/public-relations/presse/archiv/2014/561/index.html" target="_blank" rel="noreferrer">Universität Innsbruck zu Marzeion und anderen, Science, 2014</a></li><li id="gletscher-1850-q3" tabindex="-1"><a href="https://tc.copernicus.org/articles/15/1889/2021/" target="_blank" rel="noreferrer">Roe und andere, The Cryosphere, 2021</a> (CC BY 4.0)</li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="Anteil des Menschen am Gletscherschwund nach der Studie von 2014: 1851 bis 2010 rund 25 Prozent, plus oder minus 35. 1991 bis 2010 rund 69 Prozent, plus oder minus 24"></svg>
+<p class="note">Studie von 2014. Balken: beste Schätzung. Strich: Spanne. Unter null hieße: Der Mensch hätte den Verlust gebremst.</p>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="sonne">
+<summary><h4>„Das ist die Sonne.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Die Sonne ist die Energiequelle des Klimas, und ihre Aktivität schwankt etwa alle 11 Jahre.<sup class="ref">⁠<a href="#sonne-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Im Mittel über elf Jahre liegt die Sonnenaktivität heute mehr als ein Drittel niedriger als um 1990.<sup class="ref">⁠<a href="#sonne-q2" aria-label="Quelle 2">2</a></sup> Auch die gemessene Einstrahlung ist seit 1978 nicht gestiegen.<sup class="ref">⁠<a href="#sonne-q1" aria-label="Quelle 1">1</a></sup> Die Temperatur stieg trotzdem weiter.<sup class="ref">⁠<a href="#sonne-q3" aria-label="Quelle 3">3</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine Zunahme der Sonneneinstrahlung, die zum Temperaturanstieg seit 1980 passt. Oder eine Stratosphäre, die sich erwärmt.</p>
+<h5>Grenzen</h5><p>Sonnenflecken sind ein Maß für die Aktivität, keine direkte Messung der Einstrahlung.</p>
+<ol class="src" aria-label="Quellen"><li id="sonne-q1" tabindex="-1"><a href="https://science.nasa.gov/climate-change/faq/is-the-sun-causing-global-warming/" target="_blank" rel="noreferrer">NASA, Sonne</a></li><li id="sonne-q2" tabindex="-1"><a href="https://www.sidc.be/SILSO/datafiles" target="_blank" rel="noreferrer">SILSO, Königliche Sternwarte Belgien</a> (CC BY-NC 4.0). Eigene Mittel der Sonnenflecken: 1985 bis 1995 und 2015 bis 2025</li><li id="sonne-q3" tabindex="-1"><a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a></li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="Sonnenflecken und globale Temperatur seit 1880, jeweils Mittel über 11 Jahre"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="natur">
+<summary><h4>„Das CO<sub>2</sub> kommt doch aus der Natur.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Meere, Böden und Pflanzen setzen jedes Jahr viel mehr CO₂ um als wir. Sie nehmen es aber auch wieder auf.<sup class="ref">⁠<a href="#natur-q4" aria-label="Quelle 4">4</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Die Buchhaltung ist eindeutig. Wären alle menschlichen Emissionen seit 1960 in der Luft geblieben, läge die Konzentration bei 572 ppm.<sup class="ref">⁠<a href="#natur-q2" aria-label="Quelle 2">2</a></sup> Gemessen sind 427 ppm.<sup class="ref">⁠<a href="#natur-q3" aria-label="Quelle 3">3</a></sup> Die Natur hat also 56 % davon geschluckt, statt CO₂ hinzuzufügen.</p>
+<h5>Was das widerlegen würde</h5><p>Ein CO₂-Anstieg, der größer ist als unsere Emissionen. Dann müsste es eine weitere Quelle geben.</p>
+<h5>Grenzen</h5><p>Die Emissionen aus Landnutzung sind unsicherer als die aus Kohle, Öl und Gas. 1 ppm entspricht hier 7,78 Mrd. t CO₂.<sup class="ref">⁠<a href="#natur-q1" aria-label="Quelle 1">1</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="natur-q1" tabindex="-1"><a href="https://essd.copernicus.org/articles/17/965/2025/" target="_blank" rel="noreferrer">Global Carbon Budget 2024, Tabelle 1 und Abschnitt 3</a> (CC BY 4.0)</li><li id="natur-q2" tabindex="-1"><a href="https://github.com/owid/co2-data" target="_blank" rel="noreferrer">Global Carbon Project über Our World in Data</a> (CC BY 4.0), eigene Rechnung: alle Emissionen seit 1960, geteilt durch 7,78 Mrd. t je ppm</li><li id="natur-q3" tabindex="-1"><a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noreferrer">NOAA, Mauna Loa</a></li><li id="natur-q4" tabindex="-1"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter05.pdf" target="_blank" rel="noreferrer">Weltklimarat, 6. Sachstandsbericht, Kapitel 5</a>, Abbildung 5.12</li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:var(--ink)"></i>Wenn alles in der Luft bliebe</span><span><i style="background:var(--warm)"></i>Gemessen</span></div>
+<svg class="chart" role="img" aria-label="Gemessenes CO₂ und rechnerischer Wert ohne natürliche Aufnahme, seit 1959"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="zuerst-warm">
+<summary><h4>„Erst wird es warm, dann steigt das CO<sub>2</sub>.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>In Eisbohrkernen aus der Antarktis stieg die Temperatur tatsächlich etwas vor dem CO₂. Den Anstoß zum Ende der Eiszeit gab die Erdbahn, nicht das CO₂.<sup class="ref">⁠<a href="#zuerst-warm-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Eisbohrkerne zeigen aber nur, wie warm es dort war. Forscher haben 80 Klimaarchive aus aller Welt verglichen. Weltweit folgte die Temperatur meist dem CO₂.<sup class="ref">⁠<a href="#zuerst-warm-q1" aria-label="Quelle 1">1</a></sup></p><p>CO₂ kann beides sein: Verstärker, wenn etwas anderes anstößt, und selbst der Anstoß. Heute kommt das zusätzliche CO₂ aus Kohle, Öl und Gas. <a href="#spuren">Die Spuren dazu</a></p>
+<h5>Was das widerlegen würde</h5><p>Messungen, nach denen mehr CO₂ in der Luft keine Wärme zurückhält.</p>
+<h5>Grenzen</h5><p>Ganz am Anfang wurde es weltweit um rund 0,3 °C wärmer, bevor das CO₂ stieg. Der genaue Abstand ist unsicher: In 90 % der Rechnungen lag das CO₂ vorn, in 6 % die Temperatur.<sup class="ref">⁠<a href="#zuerst-warm-q1" aria-label="Quelle 1">1</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="zuerst-warm-q1" tabindex="-1"><a href="https://www.nature.com/articles/nature10915" target="_blank" rel="noreferrer">Shakun und andere, Nature, 2012</a></li><li id="zuerst-warm-q2" tabindex="-1"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter05.pdf" target="_blank" rel="noreferrer">Weltklimarat, 6. Sachstandsbericht, Kapitel 5</a>, Abschnitt 5.4: Meer und CO₂</li></ol>
+</div>
+<div class="viz">
+<div class="row" role="group" aria-label="Anstoß wählen"><button data-push="bahn">Anstoß: Erdbahn</button><button data-push="feuer">Anstoß: Verbrennung</button></div>
+<svg class="chart" role="img" aria-label="Kreislauf: Mehr CO₂ macht es wärmer, wärmeres Meer hält weniger CO₂, dadurch bleibt mehr CO₂ in der Luft. Der Anstoß kann von der Erdbahn oder von der Verbrennung kommen"></svg>
+<p class="note">Schema, keine Messwerte. Zurzeit nimmt das Meer noch CO₂ auf. Je wärmer es wird, desto weniger kann es halten.<sup class="ref">⁠<a href="#zuerst-warm-q2" aria-label="Quelle 2">2</a></sup></p>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="anteil">
+<summary><h4>„CO<sub>2</sub> ist doch nur 0,04 Prozent der Luft.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Ja, gut 0,04 %. Von 10.000 Teilchen Luft sind heute gut 4 CO₂.<sup class="ref">⁠<a href="#anteil-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Trockene Luft besteht zu 99 % aus Stickstoff und Sauerstoff. Beide nehmen die Wärmestrahlung der Erde praktisch nicht auf.<sup class="ref">⁠<a href="#anteil-q1" aria-label="Quelle 1">1</a></sup> Es zählt also die Menge der Gase, die es tun. CO₂ stieg von etwa 280 auf 427 ppm, das ist 1,5-mal so viel.<sup class="ref">⁠<a href="#anteil-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine Messung, bei der zusätzliches CO₂ keine zusätzliche Wärmestrahlung aufnimmt.</p>
+<h5>Grenzen</h5><p>CO₂ ist nicht das stärkste natürliche Treibhausgas, das ist Wasserdampf. Wie viel davon in der Luft ist, folgt aber der Temperatur: Warme Luft hält mehr. Laut NASA verstärkt das die Erwärmung durch CO₂ auf mehr als das Doppelte.<sup class="ref">⁠<a href="#anteil-q3" aria-label="Quelle 3">3</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="anteil-q1" tabindex="-1"><a href="https://gml.noaa.gov/outreach/carbon_toolkit/" target="_blank" rel="noreferrer">NOAA, Zusammensetzung der Luft</a></li><li id="anteil-q2" tabindex="-1"><a href="https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide" target="_blank" rel="noreferrer">NOAA Climate.gov, CO₂</a>. Heutiger Wert: <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noreferrer">NOAA, Mauna Loa</a>, 2025</li><li id="anteil-q3" tabindex="-1"><a href="https://science.nasa.gov/earth/climate-change/steamy-relationships-how-atmospheric-water-vapor-amplifies-earths-greenhouse-effect/" target="_blank" rel="noreferrer">NASA, Wasserdampf</a></li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:#c3cad3"></i>Übrige Luft</span><span><i style="background:var(--cold)"></i>CO₂ vor der Industrialisierung, rund 3</span><span><i style="background:var(--warm)"></i>Seitdem dazu, gut 1</span></div>
+<svg class="chart" role="img" aria-label="10.000 Punkte als Luft: vor der Industrialisierung rund 3 davon CO₂, heute gut 4"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details></div><div class="group"><h3>Kann man den Forschern trauen?</h3>
+<details class="claim" name="einwand" id="uneinig">
+<summary><h4>„Die Wissenschaftler sind sich doch gar nicht einig.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Gestritten wird wirklich: über das Tempo, über Folgen in einzelnen Regionen und darüber, wie stark sich die Erwärmung selbst verstärkt.<sup class="ref">⁠<a href="#uneinig-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Bei der Ursache ist das anders. Eine Studie fand 88.125 Fachartikel zum Klima ab 2012 und prüfte 3.000 davon, zufällig gezogen. 892 stützen den Menschen als Ursache, 4 widersprechen. Von denen, die Stellung nehmen, sind das 99,5 % Zustimmung.<sup class="ref">⁠<a href="#uneinig-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Viele geprüfte Fachartikel, die die Erwärmung mit Messwerten anders erklären.</p>
+<h5>Grenzen</h5><p>2.104 der 3.000 Artikel äußern sich gar nicht zur Ursache. Darunter sind auch einige, die gar nicht vom Klima handeln.<sup class="ref">⁠<a href="#uneinig-q1" aria-label="Quelle 1">1</a></sup> Und: Einigkeit ist kein Beweis, auch eine Mehrheit kann irren. Darum zählen am Ende die Messungen.</p>
+<ol class="src" aria-label="Quellen"><li id="uneinig-q1" tabindex="-1"><a href="https://iopscience.iop.org/article/10.1088/1748-9326/ac2966" target="_blank" rel="noreferrer">Lynas, Houlton und Perry, Environmental Research Letters, 2021</a> (CC BY 4.0), Tabelle 3, eigene Summe</li><li id="uneinig-q2" tabindex="-1"><a href="https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" target="_blank" rel="noreferrer">Weltklimarat, 6. Sachstandsbericht, Zusammenfassung</a>, Punkt A.4.4</li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:#0b4f8a"></i>892 stimmen zu</span><span><i style="background:#b9c4d1"></i>2.104 nehmen keine Stellung</span><span><i style="background:#c1121f"></i>4 widersprechen</span></div>
+<svg class="chart" role="img" aria-label="3.000 Fachartikel als Punkte: 892 stimmen zu, 2.104 nehmen keine Stellung, 4 widersprechen"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="modelle">
+<summary><h4>„Die Klimamodelle lagen doch immer daneben.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Einige lagen daneben. Von 17 Prognosen aus den Jahren 1970 bis 2007 passten 7 nicht direkt zu den späteren Messungen.<sup class="ref">⁠<a href="#modelle-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>10 der 17 Prognosen passten direkt. Ein Modell kann aber nicht wissen, wie viel die Menschheit ausstoßen wird. Setzt man den tatsächlichen Ausstoß ein, passen 14 von 17.<sup class="ref">⁠<a href="#modelle-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Prognosen, die auch mit dem tatsächlichen Ausstoß meistens danebenliegen.</p>
+<h5>Grenzen</h5><p>Geprüft wurde die mittlere Temperatur der Erde bis 2017.<sup class="ref">⁠<a href="#modelle-q1" aria-label="Quelle 1">1</a></sup> Das ist einfacher als Regen in einer einzelnen Region. Die Autoren sind selbst Klimaforscher.</p>
+<ol class="src" aria-label="Quellen"><li id="modelle-q1" tabindex="-1"><a href="https://science.nasa.gov/earth/climate-change/study-confirms-climate-models-are-getting-future-warming-projections-right/" target="_blank" rel="noreferrer">NASA über Hausfather und andere, Geophysical Research Letters</a></li></ol>
+</div>
+<div class="viz">
+<div class="row" role="group" aria-label="Vergleich wählen"><button data-real="nein">Direkt verglichen</button><button data-real="ja">Mit tatsächlichem Ausstoß</button></div>
+<svg class="chart" role="img" aria-label="17 Prognosen: 10 passten direkt, 14 mit dem tatsächlichen Ausstoß"></svg>
+<p class="note">Ein Feld ist eine Prognose. Die Reihenfolge ist frei gewählt.</p>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="wetter">
+<summary><h4>„Die können nicht mal das Wetter für nächste Woche vorhersagen.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Einzelne Tage lassen sich nur begrenzt vorhersagen. Zuverlässig geht das heute etwa 9 bis 10 Tage weit. Nach rund zwei Wochen ist wohl grundsätzlich Schluss.<sup class="ref">⁠<a href="#wetter-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Klima ist aber nicht ein einzelner Tag, sondern der Durchschnitt über Jahrzehnte. Das ist wie beim Würfeln: Den nächsten Wurf kennt niemand. Das Mittel aus 1.000 Würfen schon, es liegt nahe 3,5.</p><p>Nimm den gezinkten Würfel dazu. Beim einzelnen Wurf fällt er nicht auf, im Mittel schon.</p>
+<h5>Was das widerlegen würde</h5><p>Ein Durchschnitt über Jahrzehnte, der ohne erkennbaren Grund stark hin und her springt.</p>
+<h5>Grenzen</h5><p>Der Würfel ist ein Vergleich, kein Beweis für die Erwärmung. Auch Klimamodelle haben Unsicherheiten.</p>
+<ol class="src" aria-label="Quellen"><li id="wetter-q1" tabindex="-1"><a href="https://www.psu.edu/news/research/story/predictability-limit-scientists-find-bounds-weather-forecasting" target="_blank" rel="noreferrer">Penn State University über Zhang und andere, Journal of the Atmospheric Sciences, 2019</a>. Die Würfe berechnet dein Browser</li></ol>
+</div>
+<div class="viz">
+<div class="key"><span><i style="background:var(--cold)"></i>normaler Würfel</span><span><i style="background:var(--warm)"></i>gezinkter Würfel</span></div>
+<div class="row"><button data-dice="one">Einmal würfeln</button><button data-dice="many">1.000 Würfe</button><button data-dice="bent" aria-pressed="false">Gezinkter Würfel</button></div><p class="result" id="dice" role="status">Wirf den Würfel.</p>
+<svg class="chart" role="img" aria-label="Mittelwert beim Würfeln: Nach wenigen Würfen springt er, nach 1.000 Würfen liegt er nahe 3,5, beim gezinkten Würfel nahe 3,75"></svg>
+<p class="note">Der gezinkte Würfel (rot) zeigt die 6 in 25 % der Würfe statt in knapp 17 %. Sein Mittel liegt auf Dauer bei 3,75. Gestrichelt: 3,5.</p>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="eiszeit">
+<summary><h4>„In den 70ern hieß es noch, es kommt eine Eiszeit.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Ja, solche Schlagzeilen gab es, zum Beispiel 1975 in Newsweek. Auch einzelne Fachartikel gingen in diese Richtung.<sup class="ref">⁠<a href="#eiszeit-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Drei Autoren haben die Fachartikel von 1965 bis 1979 ausgezählt. 7 deuteten auf Abkühlung, 20 waren neutral, 44 deuteten auf Erwärmung.<sup class="ref">⁠<a href="#eiszeit-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine Auszählung derselben Jahre, in der die Artikel zur Abkühlung überwiegen.</p>
+<h5>Grenzen</h5><p>Gezählt wurden 71 Artikel. Die Einordnung ist zum Teil Ermessen. Neutral heißt auch: beide Einflüsse beschrieben, ohne Festlegung.</p>
+<ol class="src" aria-label="Quellen"><li id="eiszeit-q1" tabindex="-1"><a href="https://vortex.plymouth.edu/~stmiller/stmiller_content/Peterson_etal_2008.pdf" target="_blank" rel="noreferrer">Peterson, Connolley und Fleck, 2008</a>, Bulletin of the American Meteorological Society</li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="71 Fachartikel von 1965 bis 1979: 7 zu Abkühlung, 20 neutral, 44 zu Erwärmung"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details></div><div class="group"><h3>Ist das so schlimm, und was können wir tun?</h3>
+<details class="claim" name="einwand" id="pflanzen">
+<summary><h4>„CO<sub>2</sub> ist doch gut für die Pflanzen.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Ja, viele Pflanzen wachsen damit besser. Auf einem Viertel bis zur Hälfte der bewachsenen Fläche wurde die Erde in 35 Jahren grüner. Rund 70 % davon erklärt das zusätzliche CO₂.<sup class="ref">⁠<a href="#pflanzen-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Das Argument bestreitet die Erwärmung nicht. Es fragt, ob sie schadet. Für unser Essen zählt mehr als die Blattmenge: Weizen enthält bei mehr CO₂ weniger Eiweiß, Eisen und Zink.<sup class="ref">⁠<a href="#pflanzen-q2" aria-label="Quelle 2">2</a></sup> Und die Landwirtschaft ist weltweit etwa 21 % weniger produktiv, als sie ohne den Klimawandel wäre.<sup class="ref">⁠<a href="#pflanzen-q3" aria-label="Quelle 3">3</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Langzeitversuche, in denen Ernte und Nährwert mit mehr CO₂ auch bei Hitze und Trockenheit dauerhaft steigen.</p>
+<h5>Grenzen</h5><p>Das Grün stammt aus Satellitenbildern, die Zuordnung zum CO₂ aus Modellen. Der Effekt kann mit der Zeit nachlassen.<sup class="ref">⁠<a href="#pflanzen-q1" aria-label="Quelle 1">1</a></sup> Die Weizenversuche liefen mit 546 bis 586 ppm CO₂,<sup class="ref">⁠<a href="#pflanzen-q2" aria-label="Quelle 2">2</a></sup> heute sind es 427. Die 21 % sind eine Modellrechnung, die nur die Folgen von Wetter und Klima erfasst, nicht den direkten Nutzen von CO₂.<sup class="ref">⁠<a href="#pflanzen-q3" aria-label="Quelle 3">3</a></sup></p>
+<ol class="src" aria-label="Quellen"><li id="pflanzen-q1" tabindex="-1"><a href="https://www.nasa.gov/centers-and-facilities/goddard/carbon-dioxide-fertilization-greening-earth-study-finds/" target="_blank" rel="noreferrer">NASA über Zhu und andere, Nature Climate Change, 2016</a></li><li id="pflanzen-q2" tabindex="-1"><a href="https://www.nature.com/articles/nature13179" target="_blank" rel="noreferrer">Myers und andere, Nature, 2014</a></li><li id="pflanzen-q3" tabindex="-1"><a href="https://www.nature.com/articles/s41558-021-01000-1" target="_blank" rel="noreferrer">Ortiz-Bobea und andere, Nature Climate Change, 2021</a></li></ol>
+</div>
+<div class="viz">
+<svg class="chart tall" role="img" aria-label="Wirkung auf Pflanzen: 25 bis 50 Prozent der bewachsenen Fläche grüner, Weizen mit weniger Eiweiß, Eisen und Zink, Landwirtschaft 21 Prozent weniger produktiv"></svg>
+<p class="note">Drei verschiedene Messgrößen, alle in Prozent. Die Balken lassen sich nicht gegeneinander aufrechnen.</p>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details>
+<details class="claim" name="einwand" id="zwei-prozent">
+<summary><h4>„Deutschland macht nur 2 Prozent aus.“</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Was daran stimmt</h5><p>Stimmt, es sind sogar weniger: 1,5 % der fossilen CO₂-Emissionen im Jahr 2025.<sup class="ref">⁠<a href="#zwei-prozent-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was die Daten zeigen</h5><p>Alle 216 Länder und Gebiete unter 2 % kommen zusammen auf 32,5 %. China allein hat 31,8 %. Zählt man alles seit 1750 zusammen, liegt Deutschland mit 5,1 % auf Platz 4, nach den USA (23,3 %), China (15,8 %) und Russland (6,5 %).<sup class="ref">⁠<a href="#zwei-prozent-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was das widerlegen würde</h5><p>Eine Bilanz, in der alle kleinen Anteile zusammen kaum ins Gewicht fallen.</p>
+<h5>Grenzen</h5><p>Gezählt ist CO₂ aus Kohle, Öl, Gas und Zement, das im Land selbst entsteht. Importe und Landnutzung fehlen. Flüge und Schiffe zwischen Ländern sind keinem Land zugeordnet. Was aus den Zahlen folgt, ist eine politische Frage.</p>
+<ol class="src" aria-label="Quellen"><li id="zwei-prozent-q1" tabindex="-1"><a href="https://github.com/owid/co2-data" target="_blank" rel="noreferrer">Global Carbon Project über Our World in Data</a> (CC BY 4.0), eigene Summe</li></ol>
+</div>
+<div class="viz">
+<svg class="chart" role="img" aria-label="Fossile Emissionen 2025: Länder unter 2 Prozent ergeben zusammen 32,5 Prozent, China 31,8 Prozent"></svg>
+<div class="row" style="margin-top:12px"><button data-replay>Noch einmal abspielen</button></div>
+</div>
+</div>
+</details></div><!-- einwaende:ende --></div>
+</section>
+
+<section class="band dispute" id="streit" aria-labelledby="h-dispute"><!-- streit:anfang -->
+<div class="dispute-box">
+<div>
+<h2 id="h-dispute">Und was ist mit <span class="keep">E-Autos</span> und Windrädern?</h2>
+<p>Ob sich die Erde erwärmt und warum, kann man messen. Was man dagegen tut und wer bezahlt, ist eine Wertfrage. Darüber darf man streiten. Man kann <span class="keep">E-Autos</span> ablehnen und trotzdem die Messungen akzeptieren.</p>
+<p class="ask-for left"><b>Zieh ein Thema auf die Kurve</b> <span>oder tippe es an</span></p>
+<div class="row topics-pick" role="group" aria-label="Thema wählen"><button data-topic="0" aria-pressed="false"><i aria-hidden="true"></i>E-Autos</button><button data-topic="1" aria-pressed="false"><i aria-hidden="true"></i>Windräder</button><button data-topic="2" aria-pressed="false"><i aria-hidden="true"></i>Atomkraft</button><button data-topic="3" aria-pressed="false"><i aria-hidden="true"></i>Wärmepumpen</button><button data-topic="4" aria-pressed="false"><i aria-hidden="true"></i>China</button></div>
+<p id="suppose" role="status"></p>
+</div>
+<div class="target">
+<svg class="chart" role="img" aria-label="Globale Temperatur seit 1880, Jahreswerte und Mittel über 10 Jahre"></svg>
+<p class="note">Daten: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noreferrer">NASA GISTEMP v4</a>. Dicke Linie: Mittel der jeweils letzten 10 Jahre.</p>
+</div>
+<div class="topics">
+<h3 class="big">Was ist an den Streitthemen belegt?</h3>
+<p>Auch hier gibt es Zahlen. Sie sagen, was ist. Was daraus folgt, entscheidest du selbst.</p>
+<details class="claim" name="streitthema" id="e-autos">
+<summary><h4><span class="keep">E-Autos</span> und das Klima</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Die Herstellung verursacht rund 40 % mehr Treibhausgase als bei einem Benziner.<sup class="ref">⁠<a href="#e-autos-q1" aria-label="Quelle 1">1</a></sup> Dazu kommen Rohstoffe wie Kobalt, Nickel und Lithium. Und solange noch viel Kohlestrom im Netz ist, belastet das auch Wasser und Böden.<sup class="ref">⁠<a href="#e-autos-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Was man messen kann</h5><p>Über das ganze Autoleben liegt das <span class="keep">E-Auto</span> beim Klima trotzdem vorn. Wie weit, da unterscheiden sich die Studien. Das Forschungsinstitut ICCT kommt für heute verkaufte Autos auf 73 % weniger. Der Nachteil aus der Herstellung ist danach nach rund 17.000 km ausgeglichen.<sup class="ref">⁠<a href="#e-autos-q1" aria-label="Quelle 1">1</a></sup> Das Umweltbundesamt kommt für 2020 zugelassene Autos auf etwa 40 % weniger und für 2030 auf bis zu 55 %.<sup class="ref">⁠<a href="#e-autos-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Grenzen</h5><p>Das Ergebnis hängt stark davon ab, wie sauber der Strom in den nächsten Jahren wird. ICCT rechnet mit dem Strom in Europa und rund 20 Jahren Nutzung.<sup class="ref">⁠<a href="#e-autos-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Worüber man streiten darf</h5><p>Ob der Preis stimmt. Ob die Reichweite zum eigenen Alltag passt. Und ob der Staat etwas vorschreiben oder fördern soll.</p>
+<ol class="src" aria-label="Quellen"><li id="e-autos-q1" tabindex="-1"><a href="https://theicct.org/wp-content/uploads/2025/07/ICCT-Press-Release-EV-LCA-study-de.pdf" target="_blank" rel="noreferrer">ICCT, 2025</a></li><li id="e-autos-q2" tabindex="-1"><a href="https://www.umweltbundesamt.de/presse/pressemitteilungen/klimavorteil-fuer-e-autos-bestaetigt" target="_blank" rel="noreferrer">Umweltbundesamt, 2024</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Treibhausgase über das ganze Autoleben: Benziner 100, E-Auto je nach Studie 60, 45 oder 27"></svg><p class="note">Beide Studien vergleichen jeweils mit einem Benziner derselben Studie.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="e-auto-akku">
+<summary><h4>Der Akku vom <span class="keep">E-Auto</span></h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Jeder Akku verliert mit der Zeit an Reichweite. Und häufiges Schnellladen lässt ihn schneller altern.<sup class="ref">⁠<a href="#e-auto-akku-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was man messen kann</h5><p>Der Anbieter Geotab hat Daten aus mehr als 22.700 <span class="keep">E-Autos</span> ausgewertet. Im Mittel verloren die Akkus 2,3 % ihrer Kapazität pro Jahr. Bei Autos, die oft mit mehr als 100 kW geladen wurden, waren es bis zu 3,0 %. Wer meist langsam lädt, lag bei etwa 1,5 %.<sup class="ref">⁠<a href="#e-auto-akku-q1" aria-label="Quelle 1">1</a></sup></p><p>Eigene Rechnung: Bei 2,3 % pro Jahr bleiben nach zehn Jahren knapp 80 %.</p>
+<h5>Grenzen</h5><p>Geotab ist ein Unternehmen und verkauft Technik für Fahrzeugflotten. Unsere Rechnung nimmt an, dass der Verlust jedes Jahr gleich bleibt. Einzelne Akkus können deutlich besser oder schlechter sein.</p>
+<h5>Worüber man streiten darf</h5><p>Ob einem die Reichweite auch nach Jahren noch genügt. Wie lange Hersteller garantieren sollen. Und wer sich um alte Akkus kümmert.</p>
+<ol class="src" aria-label="Quellen"><li id="e-auto-akku-q1" tabindex="-1"><a href="https://www.geotab.com/de/presse/studie-ev-batterie-gesundheit-schnellladen/" target="_blank" rel="noreferrer">Geotab, Januar 2026</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Kapazitätsverlust pro Jahr: meist langsam geladen etwa 1,5, im Mittel 2,3, oft schnell geladen bis 3,0 Prozent"></svg></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="e-auto-braende">
+<summary><h4>Brennende <span class="keep">E-Autos</span></h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p><span class="keep">E-Autos</span> können brennen, auch beim Laden. Für die Feuerwehr sind solche Einsätze schwierig, unter anderem wegen des giftigen Rauchs.<sup class="ref">⁠<a href="#e-auto-braende-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was man messen kann</h5><p>In Schweden zählte die Behörde für Katastrophenschutz 2024 bei Elektro- und Hybridautos 40 Brände. Das sind etwa 0,5 je 10.000 Autos. Insgesamt brannten gut 3.100 Autos. Bei den übrigen Autos sind das etwa 7,5 je 10.000.<sup class="ref">⁠<a href="#e-auto-braende-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Grenzen</h5><p>Der Vergleich ist nicht ganz fair. Brandstiftung ist nur bei den Elektro- und Hybridautos abgezogen. Wie alt die Autos waren, ist nicht berücksichtigt. Und die Behörde sagt selbst, dass in den Einsatzberichten ein Feld für den Antrieb fehlt. Sie sucht darum nach Stichwörtern.<sup class="ref">⁠<a href="#e-auto-braende-q1" aria-label="Quelle 1">1</a></sup> Wie groß der Abstand genau ist, bleibt also offen.</p>
+<h5>Worüber man streiten darf</h5><p>Welche Regeln in Tiefgaragen und auf Fähren gelten sollen. Und wie Feuerwehren ausgerüstet werden.</p>
+<ol class="src" aria-label="Quellen"><li id="e-auto-braende-q1" tabindex="-1"><a href="https://rib.msb.se/filer/pdf/29438.pdf" target="_blank" rel="noreferrer">MSB Schweden, April 2025</a> (schwedisch). Werte je 10.000 Autos selbst berechnet: 40 Brände bei 880.958 Autos und rund 3.060 bei 4.096.833</li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Brände je 10.000 Autos in Schweden 2024: Elektro und Hybrid etwa 0,5, übrige Autos etwa 7,5"></svg></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="windraeder">
+<summary><h4>Windräder und Vögel</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>An Windrädern sterben Vögel, nach Schätzung des NABU rund 100.000 pro Jahr in Deutschland.<sup class="ref">⁠<a href="#windraeder-q1" aria-label="Quelle 1">1</a></sup> Große Greifvögel trifft es besonders. Bei seltenen Arten zählt jeder Verlust.</p>
+<h5>Was man messen kann</h5><p>Insgesamt sterben an anderen Ursachen viel mehr Vögel: an Glasscheiben 100 bis 115 Millionen, durch Katzen 20 bis 100 Millionen, im Verkehr rund 70 Millionen pro Jahr.<sup class="ref">⁠<a href="#windraeder-q1" aria-label="Quelle 1">1</a></sup></p><p>Beim Mäusebussard sieht es anders aus. Die Studie PROGRESS schätzt für vier norddeutsche Länder rund 7.800 tote Mäusebussarde pro Jahr an Windrädern. Das sind etwa 7 % des dortigen Bestands.<sup class="ref">⁠<a href="#windraeder-q2" aria-label="Quelle 2">2</a></sup> Die Forscher sehen Hinweise, dass Mäusebussard und Rotmilan dadurch weniger werden können. Für die meisten anderen untersuchten Arten sehen sie diese Gefahr nicht.<sup class="ref">⁠<a href="#windraeder-q2" aria-label="Quelle 2">2</a></sup></p>
+<h5>Grenzen</h5><p>Alle Zahlen im Diagramm sind grobe Schätzungen mit verschiedenen Methoden. Für die 100.000 nennt der NABU auf seiner Seite keine Studie. An Scheiben und durch Katzen sterben vor allem häufige, kleine Arten. Die Zahlen lassen sich darum nicht einfach verrechnen. Als Hauptursache für den Rückgang vieler Arten nennt der NABU den Verlust von Lebensraum.<sup class="ref">⁠<a href="#windraeder-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Worüber man streiten darf</h5><p>Wo Windräder stehen dürfen. Wie viel Abstand zu Horsten und Häusern nötig ist. Und wie eine Landschaft aussehen soll.</p>
+<ol class="src" aria-label="Quellen"><li id="windraeder-q1" tabindex="-1"><a href="https://www.nabu.de/natur-und-artenwissen/voegel/gefahren-fuer-voegel" target="_blank" rel="noreferrer">NABU, Gefahren für Vögel</a></li><li id="windraeder-q2" tabindex="-1"><a href="https://tethys.pnnl.gov/sites/default/files/publications/BioConsult-et-al-Final-2016.pdf" target="_blank" rel="noreferrer">Grünkorn und andere, PROGRESS, 2016</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Getötete Vögel pro Jahr in Deutschland, Schätzungen: Glasscheiben 100 bis 115 Millionen, Katzen 20 bis 100, Verkehr 70, Stromleitungen 1,5 bis 2,8, Windräder 0,1 Millionen"></svg><p class="note">Schwarze Linie: Spanne der Schätzung. Der Balken zeigt die Mitte.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="rotmilan">
+<summary><h4>Windräder und der Rotmilan</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Für den Rotmilan sind Windräder ein echtes Problem. In Brandenburg starben dort nach einer Studie rund 308 Rotmilane im Jahr 2012. Das waren 3,1 % des Bestands. Als kritisch gelten laut Studie 4 %.<sup class="ref">⁠<a href="#rotmilan-q1" aria-label="Quelle 1">1</a></sup> Deutschland trägt besondere Verantwortung: Hier brüten 37 bis 50 % aller Rotmilane der Welt.<sup class="ref">⁠<a href="#rotmilan-q8" aria-label="Quelle 8">8</a></sup></p>
+<h5>Was man messen kann</h5><p>Wie wichtig sind Windräder im Vergleich? Forscher haben 2.346 Rotmilane in Europa mit Sendern verfolgt. Bei 624 toten Vögeln, die schon sicher fliegen konnten, ließ sich die Ursache klären. Am häufigsten waren Fressfeinde und Gift mit je rund 25 %. Windräder kamen auf 3,8 %.<sup class="ref">⁠<a href="#rotmilan-q2" aria-label="Quelle 2">2</a></sup> Für Deutschland nennt ein Zwischenstand rund 8 % von 121 Vögeln.<sup class="ref">⁠<a href="#rotmilan-q3" aria-label="Quelle 3">3</a></sup></p><p>Wo viele Windräder stehen, entwickelte sich der Bestand bis 2014 schlechter. Die Zahl der Windräder erklärt aber nur rund 8 % der Unterschiede zwischen den Landkreisen.<sup class="ref">⁠<a href="#rotmilan-q4" aria-label="Quelle 4">4</a></sup> Heute leben in Deutschland 14.500 bis 22.000 Paare. Der Bestand gilt zuletzt als stabil.<sup class="ref">⁠<a href="#rotmilan-q5" aria-label="Quelle 5">5</a></sup></p><p>Schutz ist möglich: Kameras erkennen Milane und bremsen das Windrad. Das Bundesnaturschutzgesetz sieht solche Systeme für den Rotmilan ausdrücklich vor.<sup class="ref">⁠<a href="#rotmilan-q7" aria-label="Quelle 7">7</a></sup> In Fuchstal in Bayern laufen sie im Test seit 2024 an echten Anlagen. Laut Zwischenbericht des Bayerischen Landesamts für Umwelt erfassten sie 91 % der Rotmilane, 79 % der Stoppsignale kamen rechtzeitig. Dabei gehen nach einer Berechnung 1,0 bis 1,2 % des Stroms verloren.<sup class="ref">⁠<a href="#rotmilan-q6" aria-label="Quelle 6">6</a></sup></p>
+<h5>Grenzen</h5><p>Eine belegte Zahl pro Jahr für ganz Deutschland gibt es nicht. Gemeldet waren bis August 2023 insgesamt 751 Funde,<sup class="ref">⁠<a href="#rotmilan-q8" aria-label="Quelle 8">8</a></sup> viele tote Vögel findet niemand. Die Schätzung für Brandenburg reicht von 159 bis 488.<sup class="ref">⁠<a href="#rotmilan-q1" aria-label="Quelle 1">1</a></sup> Die Senderstudie ist noch nicht von Fachkollegen geprüft. Netzbetreiber und Firmen für erneuerbare Energien haben sie mit zusammen 22 % mitbezahlt.<sup class="ref">⁠<a href="#rotmilan-q2" aria-label="Quelle 2">2</a></sup> Und die Vögel mit Sender sind keine Zufallsauswahl. Wie gut die Kameras am Ende schützen, ist noch nicht sicher. Laut Bericht fehlen dafür Daten aus dem laufenden Betrieb.<sup class="ref">⁠<a href="#rotmilan-q6" aria-label="Quelle 6">6</a></sup></p>
+<h5>Worüber man streiten darf</h5><p>Ob Windräder in der Nähe von Horsten stehen dürfen. Ob Kameras Pflicht werden sollen. Und wer sie bezahlt.</p>
+<ol class="src" aria-label="Quellen"><li id="rotmilan-q1" tabindex="-1"><a href="https://tethys.pnnl.gov/publications/wind-turbine-fatalities-approach-level-concern-raptor-population" target="_blank" rel="noreferrer">Bellebaum und andere, 2013</a></li><li id="rotmilan-q2" tabindex="-1"><a href="https://www.researchsquare.com/article/rs-9705180/latest" target="_blank" rel="noreferrer">LIFE EUROKITE, Vorabdruck, 2026</a></li><li id="rotmilan-q3" tabindex="-1"><a href="https://www.naturschutz-energiewende.de/aktuelles/life-eurokite-projekt-praesentierte-zwischenergebnisse-zu-todesursachen-des-rotmilans/" target="_blank" rel="noreferrer">KNE, Zwischenstand für Deutschland</a></li><li id="rotmilan-q4" tabindex="-1"><a href="https://www.dda-web.de/downloads/publications/falke/66/katzenberger_sudfeldt_2019_negativer_zusammenhang_wka_dichte_bestandstrends.pdf" target="_blank" rel="noreferrer">Katzenberger und Sudfeldt, 2019</a></li><li id="rotmilan-q5" tabindex="-1"><a href="https://www.nabu.de/natur-und-artenwissen/voegel/vogelportraets/rotmilan" target="_blank" rel="noreferrer">NABU, Bestand 2025 nach Gerlach und anderen</a></li><li id="rotmilan-q6" tabindex="-1"><a href="https://www.bestellen.bayern.de/med/7344d62b-b4a5-11f0-81ee-c3fc7d0a3316/4b0e6a70-1059-11d9-4c85-9d915831e9eb/0/lfu_nat_00485.pdf" target="_blank" rel="noreferrer">Bayerisches Landesamt für Umwelt, Zwischenbericht, Januar 2025</a></li><li id="rotmilan-q7" tabindex="-1"><a href="https://www.gesetze-im-internet.de/bnatschg_2009/anlage_1.html" target="_blank" rel="noreferrer">Bundesnaturschutzgesetz, Anlage 1</a></li><li id="rotmilan-q8" tabindex="-1"><a href="https://tethys.pnnl.gov/sites/default/files/publications/Becker_etal_2024.pdf" target="_blank" rel="noreferrer">Becker und andere, 2024</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Todesursachen von 624 Rotmilanen mit Sender in Europa: Fressfeinde 25,3, Gift 25,2, Straße 10,9, Stromleitungen 9,9, Abschuss und Fallen 8,7, Bahn 5,4, Windräder 3,8 Prozent"></svg><p class="note">624 Vögel, 2013 bis 2022. Es fehlen übrige Ursachen. Der Anteil sagt nicht, wie viele Vögel pro Jahr sterben.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="windrad-energie">
+<summary><h4>Holt ein Windrad seine Energie wieder rein?</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Stahl, Beton und Rotorblätter herzustellen kostet viel Energie. Dazu kommen Transport, Aufbau und Abbau.</p>
+<h5>Was man messen kann</h5><p>Eine Ökobilanz für das Umweltbundesamt rechnet den ganzen Lebensweg mit ein. Ersetzt das Windrad deutschen Strom, hat es diese Energie nach 2,5 bis 4,5 Monaten wieder eingespielt. Mit dem saubereren dänischen Strom als Maßstab dauert es 5,9 bis 10,7 Monate. Laut Herstellern laufen Windräder im Mittel 20 bis 25 Jahre.<sup class="ref">⁠<a href="#windrad-energie-q1" aria-label="Quelle 1">1</a></sup></p><p>Über den ganzen Lebensweg entstehen je Kilowattstunde 7,3 g CO₂ auf See und 7,9 bis 10,6 g an Land.<sup class="ref">⁠<a href="#windrad-energie-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Grenzen</h5><p>Das sind Rechnungen für drei typische Windparks mit Strommixen von 2015.<sup class="ref">⁠<a href="#windrad-energie-q1" aria-label="Quelle 1">1</a></sup> Der Wert hängt vom Standort ab. Je sauberer der übrige Strom wird, desto länger dauert es rechnerisch. Ein Teil des guten CO₂-Werts kommt daher, dass Material wiederverwertet wird.</p>
+<h5>Worüber man streiten darf</h5><p>Ob sich ein Standort wirtschaftlich lohnt. Wie Rotorblätter entsorgt werden. Und wie viele Windräder eine Gegend verträgt.</p>
+<ol class="src" aria-label="Quellen"><li id="windrad-energie-q1" tabindex="-1"><a href="https://www.umweltbundesamt.de/publikationen/aktualisierung-bewertung-der-oekobilanzen-von" target="_blank" rel="noreferrer">Ökobilanz für das Umweltbundesamt, Climate Change 35/2021</a>, Tabelle 97</li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Monate, bis die Energie eingespielt ist, mit deutschem bis dänischem Strommix: an Land mit viel Wind 2,5 bis 5,9, an Land mit wenig Wind 3,2 bis 7,6, auf See 4,5 bis 10,7. Laufzeit von 20 Jahren: 240 Monate"></svg><p class="note">Balken: deutscher Strommix. Schwarze Linie: bis zum Wert mit dänischem Strommix.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="atomkraft">
+<summary><h4>Atomkraft</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Atomkraft verursacht sehr wenig CO₂. Über den ganzen Lebensweg sind es im Mittel 12 g je Kilowattstunde, etwa so viel wie bei Windrädern.<sup class="ref">⁠<a href="#atomkraft-q1" aria-label="Quelle 1">1</a></sup> Und sie liefert auch nachts und bei Flaute.</p>
+<h5>Was man messen kann</h5><p>Zum Vergleich: Solarparks liegen bei 48 g, Gaskraftwerke bei 490 g und Kohlekraftwerke bei 820 g je Kilowattstunde.<sup class="ref">⁠<a href="#atomkraft-q1" aria-label="Quelle 1">1</a></sup> Der große Abstand liegt also zwischen Kohle und Gas auf der einen Seite und allen anderen auf der anderen.</p>
+<h5>Grenzen</h5><p>Das sind mittlere Werte aus vielen Studien von 2014. Die Spannen sind groß, bei Atomkraft reichen sie von 3,7 bis 110 g.<sup class="ref">⁠<a href="#atomkraft-q1" aria-label="Quelle 1">1</a></sup> Über Kosten, Unfälle oder Abfall sagt diese Zahl nichts.</p>
+<h5>Worüber man streiten darf</h5><p>Was ein neues Kraftwerk kosten und wie lange der Bau dauern darf. Welches Risiko man akzeptiert. Wohin mit dem Abfall. Und ob man lieber auf stetige Leistung oder auf Wind, Sonne und Speicher setzt.</p>
+<ol class="src" aria-label="Quellen"><li id="atomkraft-q1" tabindex="-1"><a href="https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf" target="_blank" rel="noreferrer">Weltklimarat, 5. Sachstandsbericht, Arbeitsgruppe 3, Anhang III</a>, Tabelle A.III.2</li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Treibhausgase je Kilowattstunde: Kohle 820, Gas 490, Solarpark 48, Atomkraft 12, Wind an Land 11 Gramm"></svg><p class="note">Schwarze Linie: niedrigster bis höchster Wert der Studien.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="waermepumpen">
+<summary><h4>Wärmepumpen im Altbau</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Eine neue Heizung ist eine große Anschaffung. Und nicht jede Anlage läuft gleich gut: Im Test holte die schwächste aus einer Einheit Strom 2,6 Einheiten Wärme, die beste 5,4.<sup class="ref">⁠<a href="#waermepumpen-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was man messen kann</h5><p>Das Fraunhofer ISE hat vier Jahre lang 77 Anlagen in bewohnten Häusern gemessen. Luftwärmepumpen kamen im Mittel auf 3,4 Einheiten Wärme, solche mit Erdwärme auf 4,3. Der CO₂-Ausstoß lag 2024 um 64 % niedriger als bei Gasheizungen. Ein Zusammenhang mit dem Baujahr des Hauses war nicht zu erkennen.<sup class="ref">⁠<a href="#waermepumpen-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Grenzen</h5><p>Die Winter in der Messzeit waren eher mild. An dem Projekt waren auch neun Hersteller und zwei Energieversorger beteiligt.<sup class="ref">⁠<a href="#waermepumpen-q1" aria-label="Quelle 1">1</a></sup> Zu den Kosten sagt die Messung nichts.</p>
+<h5>Worüber man streiten darf</h5><p>Ob sich der Kauf im eigenen Haus rechnet. Wie viel Förderung richtig ist. Und ob es Pflichten geben soll.</p>
+<ol class="src" aria-label="Quellen"><li id="waermepumpen-q1" tabindex="-1"><a href="https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2025/3025_ISE_PI_Waermepumpen-heizen-auch-im-Altbau-klimafreundlich.pdf" target="_blank" rel="noreferrer">Fraunhofer ISE, 2025</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Wärme aus einer Einheit Strom: Luft im Mittel 3,4 mit Spanne 2,6 bis 4,9, Erdreich im Mittel 4,3 mit Spanne 3,6 bis 5,4"></svg><p class="note">Schwarze Linie: schwächste bis beste Anlage. Heizstab zum Vergleich: Er macht aus einer Einheit Strom eine Einheit Wärme.</p></div>
+</div>
+</details>
+<details class="claim" name="streitthema" id="china-kohle">
+<summary><h4>China baut doch ständig Kohlekraftwerke</h4></summary>
+<div class="claim-body">
+<div>
+<h5>Berechtigter Punkt</h5><p>Das stimmt. Kohlekraftwerke mit 290 Gigawatt Leistung waren Anfang 2026 noch im Bau. 2025 kamen so viele Kohle- und Gaskraftwerke dazu wie seit zehn Jahren nicht.<sup class="ref">⁠<a href="#china-kohle-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Was man messen kann</h5><p>Trotzdem wurde 2025 in China 1,9 % weniger Strom aus Kohle erzeugt. Solarstrom wuchs um 43 %, Windstrom um 14 %. Der CO₂-Ausstoß sank um etwa 0,3 %. Er liegt seit März 2024 gleich hoch oder etwas niedriger.<sup class="ref">⁠<a href="#china-kohle-q1" aria-label="Quelle 1">1</a></sup></p>
+<h5>Grenzen</h5><p>Das ist eine Schätzung aus amtlichen Daten, keine direkte Messung. Der Rückgang ist sehr klein, und in der Chemieindustrie stieg der Ausstoß um 12 %.<sup class="ref">⁠<a href="#china-kohle-q1" aria-label="Quelle 1">1</a></sup> Ob der Höhepunkt überschritten ist, weiß noch niemand.</p>
+<h5>Worüber man streiten darf</h5><p>Wer wie viel beitragen soll. Ob dabei der Ausstoß heute zählt, der pro Kopf oder der seit Beginn der Industrie. <a href="#zwei-prozent">Mehr dazu beim Einwand „nur 2 Prozent“</a></p>
+<ol class="src" aria-label="Quellen"><li id="china-kohle-q1" tabindex="-1"><a href="https://www.carbonbrief.org/analysis-chinas-co2-emissions-have-now-been-flat-or-falling-for-21-months/" target="_blank" rel="noreferrer">Lauri Myllyvirta für Carbon Brief, Februar 2026</a></li></ol>
+</div>
+<div class="viz"><svg class="chart" role="img" aria-label="Veränderung in China 2025 gegenüber 2024: Solarstrom plus 43, Windstrom plus 14, Atomstrom plus 8, Kohlestrom minus 1,9, CO₂-Ausstoß minus 0,3 Prozent"></svg></div>
+</div>
+</details>
+</div>
+</div><!-- streit:ende --></section>
+
+<section class="band end" id="quellen" aria-labelledby="h-end">
+  <h2 id="h-end">Rechne nach</h2>
+  <p>Die Jahreswerte ab 1880 stehen hier als Tabelle. Du kannst sie kopieren und in jeder Tabellenkalkulation prüfen.</p>
+  <button id="copy" class="primary">Daten kopieren (CSV)</button> <span id="copied" role="status"></span>
+  <details><summary>Tabelle anzeigen</summary><div class="scroll"><table id="table"></table></div></details>
+  <ul class="sources" id="sources"></ul>
+  <details class="credits"><summary>Bildnachweise</summary><p>Alle Fotos auf den Karten stammen von Wikimedia Commons, der Fotovergleich vom National Park Service der USA.</p><ul id="credits"></ul></details>
+</section>
+</main>
+</body>
+</html>
